@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1 – Egypt's Heritage | Interactive Mini‑Platform</title>
+  <style>
+    :root{ --ink:#183153; --muted:#5b6a88; --brand:#5cc9f5; --brand2:#77ed91; --brand3:#f7b267; --brand4:#c7a0f9; --ok:#19b36b; --bad:#ff6161; --card:#ffffff; --shadow:0 10px 24px rgba(0,0,0,.08); }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#f9ffff 0%,#f5fbff 50%,#f8fffc 100%);font-family:system-ui,Segoe UI,Roboto,Arial;color:var(--ink)}
+    header{position:sticky;top:0;z-index:10;backdrop-filter:saturate(1.2) blur(6px);background:linear-gradient(90deg,var(--brand),var(--brand2),var(--brand3),var(--brand4));color:#00334a;padding:12px 10px;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px}
+    header h1{margin:0;font-size:clamp(18px,4vw,24px);font-weight:800}
+    .logo{display:flex;align-items:center;gap:8px}
+    .logo svg{width:42px;height:42px}
+    .logo .t{font-weight:800;letter-spacing:.3px}
+    .container{max-width:980px;margin:14px auto;padding:0 10px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tab{flex:1 1 auto;text-align:center;padding:10px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);cursor:pointer;font-weight:700}
+    .tab.active{background:linear-gradient(135deg,#fff 0%,#eaffff 100%);outline:3px solid var(--brand)}
+    .panel{display:none;margin-top:14px}
+    .panel.active{display:block}
+    .subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+    .subtab{flex:1 1 auto;text-align:center;padding:8px;border-radius:10px;background:#fff;box-shadow:var(--shadow);cursor:pointer;font-weight:700;color:#004e5f}
+    .subtab.active{background:linear-gradient(135deg,#fff 0%,#f1fff8 100%);outline:2px solid var(--brand2)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .card{background:var(--card);border-radius:16px;padding:12px;box-shadow:var(--shadow)}
+    .word{display:flex;align-items:center;justify-content:space-between}
+    .word .en{font-size:20px;font-weight:800;color:#0c4b6e}
+    .word .ar{font-size:14px;color:var(--muted)}
+    .actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+    .btn{border:none;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer;box-shadow:var(--shadow);background:#f6fbff;color:#004258}
+    .btn.primary{background:linear-gradient(90deg,var(--brand),var(--brand2));color:#00334a}
+    .btn.good{background:linear-gradient(90deg,#3ce87a,#93f0a0);color:#003d1f}
+    .btn.bad{background:linear-gradient(90deg,#ff8a8a,#ffd0d0);color:#5a0000}
+    .example{margin-top:6px;font-size:14px;color:#2f5175}
+    .drill{margin-top:16px;background:#fff;border-radius:16px;padding:12px;box-shadow:var(--shadow)}
+    .drill .q{font-weight:800}
+    .drill input,.namebox{width:100%;padding:10px 14px;border-radius:12px;border:2px solid #d5ebf9;font-size:16px}
+    .feedback{margin-top:8px;font-weight:800}
+    .drag-area{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+    .drop{background:#fff;border:2px dashed #b8e6ff;border-radius:14px;padding:10px;min-height:68px}
+    .draggable{background:#fff;border-radius:14px;padding:10px;box-shadow:var(--shadow);cursor:grab}
+    .correct{border-color:var(--ok);background:#eafff3}
+    .wrong{border-color:var(--bad);background:#ffecec}
+    .quiz{background:#fff;border-radius:16px;padding:12px;box-shadow:var(--shadow)}
+    .quiz .q{font-weight:800}
+    .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:8px}
+    .choice{padding:10px;border-radius:12px;background:#f6fbff;cursor:pointer;box-shadow:var(--shadow);text-align:center;font-weight:700}
+    .choice.ok{background:#eafff3;outline:2px solid var(--ok)}
+    .choice.no{background:#ffecec;outline:2px solid var(--bad)}
+    .score{margin-top:8px;font-weight:700}
+    .grammar{background:#fff;border-radius:16px;padding:12px;box-shadow:var(--shadow)}
+    .grammar h3{margin-top:0}
+    .grammar .box{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .panelx{background:#f9ffff;border-radius:14px;padding:10px}
+    .timeline{height:8px;background:linear-gradient(90deg,#c7a0f9,#5cc9f5);border-radius:8px;margin:8px 0}
+    .signal{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{background:#eefaff;color:#004e5f;padding:6px 10px;border-radius:999px;font-weight:700}
+    .exam-item{background:#fff;border-radius:16px;padding:12px;box-shadow:var(--shadow);margin:10px 0}
+    .progress{height:10px;background:#e7f6ff;border-radius:999px;overflow:hidden;margin-top:8px}
+    .bar{height:100%;width:0;background:linear-gradient(90deg,#77ed91,#5cc9f5)}
+    footer{margin:30px 0;text-align:center;color:var(--muted)}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--brand3),var(--brand4));color:#fff;font-weight:800}
+    .confetti{position:fixed;inset:0;pointer-events:none}
+    .result{margin-top:10px;font-weight:800}
+
+    /* Certificate modal */
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;padding:10px;z-index:100}
+    .overlay.show{display:flex}
+    .certificate{width:min(820px,95vw);background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:24px;position:relative}
+    .cert-inner{border:6px double #bfe7ff;border-radius:14px;padding:18px;background:linear-gradient(180deg,#ffffff, #fbfffe)}
+    .cert-head{display:flex;align-items:center;justify-content:space-between}
+    .cert-title{font-size:28px;font-weight:900;color:#0b4a6b}
+    .cert-body{margin-top:18px;font-size:18px}
+    .cert-name{font-size:28px;font-weight:900;color:#19b36b}
+    .cert-footer{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+    .stamp{border:3px solid #19b36b;border-radius:999px;padding:8px 14px;color:#19b36b;font-weight:900}
+    .closex{position:absolute;right:12px;top:12px;background:#fff;border:2px solid #eee;border-radius:10px;padding:4px 10px;cursor:pointer}
+
+    @media print{
+      body *{visibility:hidden}
+      .certificate, .certificate *{visibility:visible}
+      .certificate{position:fixed; inset:0; width:auto; height:auto; margin:0; box-shadow:none}
+      .closex, header, .tabs, .subtabs, .actions{display:none !important}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo" title="Ms/ English">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Ms/ English logo">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#5cc9f5"/>
+            <stop offset="50%" stop-color="#77ed91"/>
+            <stop offset="100%" stop-color="#c7a0f9"/>
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="56" fill="url(#g)" stroke="#fff" stroke-width="6"/>
+        <text x="60" y="54" text-anchor="middle" font-family="Segoe UI,Arial" font-size="28" font-weight="900" fill="#0b3d52">Ms/</text>
+        <text x="60" y="88" text-anchor="middle" font-family="Segoe UI,Arial" font-size="20" font-weight="800" fill="#083042">English</text>
+      </svg>
+      <div class="t">Ms/ English</div>
+    </div>
+    <h1>Unit 1 · Egypt's Heritage — Mini‑Platform</h1>
+  </header>
+
+  <div class="container">
+    <nav class="tabs" id="topTabs"></nav>
+    <section id="panels"></section>
+
+    <footer>
+      <span class="badge">Designed by Ms. Asmaa Mahmoud El‑Hagarsi · Keep shining ✨</span>
+      <div style="margin-top:10px">Upload this single HTML file to GitHub and share the link. Works offline.</div>
+    </footer>
+  </div>
+
+  <div class="overlay" id="certOverlay" role="dialog" aria-modal="true" aria-label="Certificate"><div class="certificate" id="certificate">
+    <button class="closex" onclick="toggleCert(false)">✖</button>
+    <div class="cert-inner">
+      <div class="cert-head">
+        <div class="logo" style="gap:12px">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#5cc9f5"/>
+                <stop offset="50%" stop-color="#77ed91"/>
+                <stop offset="100%" stop-color="#c7a0f9"/>
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="56" fill="url(#g2)" stroke="#fff" stroke-width="6"/>
+            <text x="60" y="54" text-anchor="middle" font-family="Segoe UI,Arial" font-size="28" font-weight="900" fill="#0b3d52">Ms/</text>
+            <text x="60" y="88" text-anchor="middle" font-family="Segoe UI,Arial" font-size="20" font-weight="800" fill="#083042">English</text>
+          </svg>
+          <div>
+            <div style="font-weight:900;font-size:18px;color:#0b4a6b">Ms/ English</div>
+            <div style="color:#5b6a88">Presented by Ms. Asmaa Mahmoud El‑Hagarsi</div>
+          </div>
+        </div>
+        <div class="cert-title">Certificate of Achievement</div>
+      </div>
+      <div class="cert-body">
+        This certificate is proudly presented to<br/>
+        <div class="cert-name" id="certName">Student Name</div>
+        for excellent performance in<br/>
+        <div id="certExam">Unit 1 Exam</div>
+        <div style="margin-top:10px">Score: <strong id="certScore">—</strong> · Date: <span id="certDate">—</span></div>
+        <div id="certMsg" style="margin-top:8px;color:#2f5175"></div>
+      </div>
+      <div class="cert-footer">
+        <div class="stamp" id="certStamp">GREAT JOB</div>
+        <div>
+          <button class="btn primary" onclick="window.print()">Print / Save as PDF</button>
+        </div>
+      </div>
+    </div>
+  </div></div>
+
+  <canvas class="confetti" id="confetti"></canvas>
+
+  <script>
+    // ---------------------- DATA ----------------------
+    const unitData = {
+      lessons: [
+        { name:'Lesson 1', subtitle:'Taking Pride in Our Beloved Egypt',
+          vocab:[{en:'heritage',ar:'تراث',ex:'We protect our heritage.'},{en:'monument',ar:'أثر تاريخي / نصب',ex:'The pyramid is a famous monument.'},{en:'civilization',ar:'حضارة',ex:'The Egyptian civilization inspired the world.'},{en:'identity',ar:'هوية',ex:'Restoring sites strengthens national identity.'},{en:'pride',ar:'فخر',ex:'We feel pride in our country.'},{en:'restore',ar:'يُرمِّم',ex:'They plan to restore old temples.'},{en:'preserve',ar:'يحافظ على',ex:'Museums preserve history.'},{en:'museum',ar:'متحف',ex:'The museum displays ancient artifacts.'},{en:'hieroglyphs',ar:'الهيروغليفية',ex:'Hieroglyphs record stories on walls.'},{en:'library',ar:'مكتبة',ex:'The library keeps knowledge safe.'},{en:'merchants',ar:'تجّار',ex:'Merchants once met at crossroads.'},{en:'tradition',ar:'تقاليد',ex:'Tradition connects us to the past.'}],
+          reading:[ 'Egypt is a land with a rich past and a bright future.','Ancient monuments show creativity and power.','Museums and libraries keep knowledge alive.','Restoring sites helps our identity and economy.','We feel pride when we learn about our history.','Everyone has a role in protecting our heritage.' ],
+          mcq:[ {q:'"heritage" means …',choices:['تراث','مدينة','طقس','مهنة'],ok:0},{q:'The Pyramids are famous …',choices:['monuments','foods','instruments','rivers'],ok:0},{q:'Museums … history.',choices:['preserve','forget','destroy','hide'],ok:0},{q:'Restoring old buildings strengthens national …',choices:['identity','weather','distance','hobby'],ok:0},{q:'We feel … in our country.',choices:['pride','noise','danger','sleep'],ok:0},{q:'Merchants met at … to trade.',choices:['crossroads','libraries','classrooms','airports'],ok:0} ] },
+        { name:'Lesson 2', subtitle:'Moments That Shaped Us (Listening)',
+          vocab:[{en:'archaeologist',ar:'عالِم آثار',ex:'An archaeologist studies ancient sites.'},{en:'tourism',ar:'السياحة',ex:'Tourism supports the economy.'},{en:'national identity',ar:'الهوية الوطنية',ex:'Heritage builds national identity.'},{en:'restore',ar:'يُرمِّم',ex:'Workers restore damaged temples.'},{en:'preservation',ar:'حفظ / حماية',ex:'Preservation of sites is essential.'},{en:'awareness',ar:'وعي',ex:'We raise awareness among youth.'},{en:'guide',ar:'مرشد سياحي',ex:'The guide explained the history.'},{en:'site',ar:'موقع أثري',ex:'The temple site is popular.'},{en:'inspire',ar:'يُلهم',ex:'Heritage can inspire young people.'},{en:'economy',ar:'اقتصاد',ex:'Tourism helps the economy.'},{en:'climate change',ar:'تغيّر المناخ',ex:'Climate change affects monuments.'},{en:'youth',ar:'الشباب',ex:'Youth should visit historical places.'}],
+          reading:['Experts teach why preserving sites matters.','Tourism brings money and jobs.','Guides share stories at every site.','Awareness among youth keeps culture alive.','Restoration protects buildings from damage.','Our identity grows when we learn our history.'],
+          mcq:[ {q:'An archaeologist mainly studies …',choices:['ancient sites','modern apps','weather only','sports'],ok:0},{q:'Tourism helps the …',choices:['economy','homework','silence','wires'],ok:0},{q:'Raising … among youth is important.',choices:['awareness','prices','noise','distance'],ok:0},{q:'A tour … explains places to visitors.',choices:['guide','player','driver','singer'],ok:0},{q:'Damage from … can harm monuments.',choices:['climate change','chocolate','music','games'],ok:0} ] },
+        { name:'Lesson 3', subtitle:'Now Starts Long Ago (Grammar Focus)', extraTab:'Grammar',
+          vocab:[{en:'ancient',ar:'قديم جدًا / قديم',ex:'Ancient people built great cities.'},{en:'farming',ar:'زراعة',ex:'Farming fed families long ago.'},{en:'writing',ar:'الكتابة',ex:'Writing recorded knowledge.'},{en:'invention',ar:'اختراع',ex:'Invention changed the world.'},{en:'communicate',ar:'يتواصل',ex:'We communicate faster today.'},{en:'technology',ar:'تكنولوجيا',ex:'Technology helps scientists.'},{en:'progress',ar:'تقدّم',ex:'Progress needs hard work.'},{en:'memory',ar:'ذاكرة',ex:'Memory keeps stories alive.'},{en:'record',ar:'يسجّل',ex:'We record events in books.'},{en:'knowledge',ar:'معرفة',ex:'Knowledge spreads through writing.'},{en:'tools',ar:'أدوات',ex:'People used simple tools long ago.'}],
+          grammar:{ summary:`<strong>Past Simple</strong>: finished actions in the past. <em>We visited the museum.</em><br><strong>Past Continuous</strong>: longer past action in progress. <em>We were visiting the museum when it rained.</em><br>Use <strong>while</strong> / <strong>when</strong> to show two past actions together.`,
+                    explain:`<div class='box'><div class='panelx'><h4>Past Simple</h4><div class='timeline'></div><ul><li>Finished actions: <em>I visited Cairo yesterday.</em></li><li>Short action interrupting a longer one: <em>The phone rang.</em></li></ul><div class='signal'><span class='chip'>yesterday</span><span class='chip'>ago</span><span class='chip'>last …</span><span class='chip'>in 2020</span></div></div><div class='panelx'><h4>Past Continuous (was/were + V‑ing)</h4><div class='timeline'></div><ul><li>Long action in progress: <em>We were walking.</em></li><li>Interrupted by a short action: <em>… when it rained.</em></li></ul><div class='signal'><span class='chip'>while</span><span class='chip'>when</span><span class='chip'>at 2 o'clock</span><span class='chip'>all evening</span></div></div></div>`,
+                    items:[{q:'I ____ a book when the phone rang.',choices:['was reading','read','reads','was read'],ok:0},{q:'They ____ football last weekend.',choices:['played','were playing','plays','play'],ok:0},{q:'While we ____ dinner, the lights went out.',choices:['were cooking','cooked','cook','was cooking'],ok:0},{q:'She ____ TV when I arrived.',choices:['was watching','watch','watched','watching'],ok:0},{q:'He ____ to school yesterday.',choices:['went','go','was going','going'],ok:0},{q:'We ____ when the teacher entered.',choices:['were talking','talk','talked','was talking'],ok:0},{q:'I ____ the museum two years ago.',choices:['visited','visit','was visiting','visiting'],ok:0},{q:'While I ____ to class, I saw my friend.',choices:['was walking','walk','walked','walking'],ok:0},{q:'Mother ____ lunch when the phone rang.',choices:['was making','make','made','was make'],ok:0},{q:'The students ____ quietly during the exam.',choices:['were writing','write','wrote','was writing'],ok:0},{q:'She ____ her keys yesterday.',choices:['lost','was losing','loses','lose'],ok:0},{q:'They ____ chess while we ____ dinner.',choices:['were playing / were cooking','played / cook','play / cooked','are playing / are cooking'],ok:0}] },
+          reading:['Long ago, people survived by farming and raising animals.','Writing helped humans share ideas across distance.','New inventions improved communication and travel.','We remember the past to build a better future.','Modern technology gives quick access to knowledge.','Learning from history guides our progress today.'],
+          mcq:[{q:'Long ago, people mainly survived by …',choices:['farming','flying','coding','swimming'],ok:0},{q:'Writing helps people … ideas.',choices:['communicate','forget','hide','close'],ok:0},{q:'We study history to build a … future.',choices:['better','random','empty','dark'],ok:0}] },
+        { name:'Lesson 4', subtitle:'Where Pride Begins',
+          vocab:[{en:'values',ar:'قيم',ex:'Values guide our actions.'},{en:'traditions',ar:'تقاليد',ex:'Traditions are passed down.'},{en:'mighty',ar:'عظيم / قوي',ex:'The mighty pyramids amaze visitors.'},{en:'magnificent',ar:'مهيب / رائع',ex:'The temple has magnificent columns.'},{en:'achievements',ar:'إنجازات',ex:'Old achievements inspire us.'},{en:'culture',ar:'ثقافة',ex:'Our culture celebrates knowledge.'},{en:'authors',ar:'كتّاب',ex:'Authors recorded ideas.'},{en:'poets',ar:'شعراء',ex:'Poets shared wisdom.'},{en:'thinkers',ar:'مفكّرون',ex:'Thinkers changed society.'},{en:'unity',ar:'وحدة',ex:'Unity makes us strong.'},{en:'determination',ar:'إصرار',ex:'Determination leads to progress.'},{en:'roots',ar:'جذور',ex:'Our roots go deep in history.'}],
+          reading:['True pride grows slowly like a tree with deep roots.','Ancient Egypt led the world in knowledge and art.','Great authors and poets shared ideas with people.','Culture was protected and celebrated in Egypt.','Our values and traditions influence new generations.','We honor the past and build a united future.'],
+          mcq:[{q:'"magnificent" is closest to …',choices:['great','tiny','boring','weak'],ok:0},{q:'Great … recorded their ideas in writing.',choices:['authors','drivers','cooks','gamers'],ok:0},{q:'Pride grows like a …',choices:['tree','stone','river','car'],ok:0}] }
+      ],
+      unitExam:[
+        {q:'1) Egypt has a rich ____ that we must protect.',choices:['heritage','future','modernity','technology'],ok:0},
+        {q:'2) The Pyramids are a famous ____ in Egypt.',choices:['monument','object','festival','instrument'],ok:0},
+        {q:'3) Tutankhamun was an ____ Egyptian king.',choices:['ancient','modern','temporary','recent'],ok:0},
+        {q:'4) The Nile helped the growth of Egyptian ____.',choices:['civilization','disaster','animal','person'],ok:0},
+        {q:'5) The museum displayed a rare ____ from ancient times.',choices:['artifact','machine','plant','note'],ok:0},
+        {q:'6) We should ____ our historical buildings.',choices:['preserve','destroy','ignore','forget'],ok:0},
+        {q:'7) Our ____ lived in small villages and worked hard to survive.',choices:['ancestors','festival','language','building'],ok:0},
+        {q:'8) ____ is the study of human history through remains.',choices:['Archaeology','Astronomy','Botany','Meteorology'],ok:0},
+        {q:'9) The Karnak ____ is one of the largest in Egypt.',choices:['temple','food','instrument','festival'],ok:0},
+        {q:'10) A ____ ruled Egypt thousands of years ago.',choices:['pharaoh','soldier','farmer','priest'],ok:0},
+        {q:'11) I ____ the museum yesterday.',choices:['visit','visited','was visiting','visiting'],ok:1},
+        {q:'12) While I ____ in the street, I saw an old friend.',choices:['walk','walked','was walking','walking'],ok:2},
+        {q:'13) She ____ a book when the phone rang.',choices:['read','was reading','reads','reading'],ok:1},
+        {q:'14) They ____ football last weekend.',choices:['play','played','playing','was playing'],ok:1},
+        {q:'15) I ____ when you called me.',choices:['sleep','slept','sleeping','was sleeping'],ok:3},
+        {q:'16) He ____ TV when his mother came home.',choices:['watch','watched','watching','was watching'],ok:3},
+        {q:'17) We ____ to Cairo last summer.',choices:['go','went','was going','going'],ok:1},
+        {q:'18) She ____ dinner when I arrived.',choices:['cook','cooked','cooking','was cooking'],ok:3},
+        {q:'19) I ____ the pyramids two years ago.',choices:['see','saw','seeing','was seeing'],ok:1},
+        {q:'20) They ____ when the lights went out.',choices:['dance','danced','dancing','were dancing'],ok:3},
+        {q:'21) Egyptian ____ is famous all over the world.',choices:['heritage','monument','civilization','artifact'],ok:0},
+        {q:'22) The Pyramids are an important ____ in Egypt.',choices:['monument','heritage','artifact','merchant'],ok:0},
+        {q:'23) Ancient ____ developed along the Nile River.',choices:['civilization','pharaoh','artifact','merchant'],ok:0},
+        {q:'24) The museum displayed a rare ____ from ancient times.',choices:['artifact','heritage','pharaoh','monument'],ok:0},
+        {q:'25) Tutankhamun was a young ____ who ruled Egypt.',choices:['pharaoh','merchant','artifact','civilization'],ok:0}
+      ]
+    };
+
+    // ---------------------- UI GENERATION ----------------------
+    const topTabs = document.getElementById('topTabs');
+    const panels = document.getElementById('panels');
+
+    unitData.lessons.forEach((lsn, idx)=>{
+      const t=document.createElement('button'); t.className='tab'+(idx===0?' active':''); t.textContent=lsn.name; t.onclick=()=>activatePanel(idx); topTabs.appendChild(t);
+      const p=document.createElement('div'); p.className='panel'+(idx===0?' active':''); p.innerHTML=`<h2>${lsn.name} <span style="color:#3a718f">— ${lsn.subtitle}</span></h2>`;
+      const inner=document.createElement('nav'); inner.className='subtabs'; const tabs=['Vocabulary','Games','Reading','Lesson Exam']; if(lsn.extraTab) tabs.splice(3,0,lsn.extraTab); p.appendChild(inner);
+      const subPanels=document.createElement('div'); p.appendChild(subPanels);
+      tabs.forEach((nm,sidx)=>{ const st=document.createElement('button'); st.className='subtab'+(sidx===0?' active':''); st.textContent=nm; st.onclick=()=>activateSub(idx,sidx); inner.appendChild(st);
+        const sp=document.createElement('div'); sp.className='panel'+(sidx===0?' active':''); sp.id=`sub-${idx}-${sidx}`;
+        if(nm==='Vocabulary') buildVocab(sp,lsn);
+        if(nm==='Games') buildGames(sp,lsn);
+        if(nm==='Reading') buildReading(sp,lsn);
+        if(nm==='Lesson Exam') buildLessonExam(sp,lsn, idx);
+        if(nm==='Grammar') buildGrammar(sp,lsn.grammar);
+        subPanels.appendChild(sp);
+      });
+      panels.appendChild(p);
+    });
+
+    const ut=document.createElement('button'); ut.className='tab'; ut.textContent='Unit Exam'; ut.onclick=()=>activatePanel('unit'); topTabs.appendChild(ut);
+    const up=document.createElement('div'); up.className='panel';
+    up.innerHTML=`<h2>Unit Exam — 25 MCQs (Vocabulary & Grammar)</h2>
+      <div class='actions' style='align-items:center'>
+        <input id='studentNameUnit' class='namebox' placeholder='Type student name for the certificate… (optional)' oninput='saveName(this.value)'/>
+      </div>
+      <div class='progress'><div class='bar' id='unitBar'></div></div>
+      <div id='unitExam'></div>
+      <div class='actions'>
+        <button class='btn primary' onclick='resetUnitExam()'>Reset Exam</button>
+        <button class='btn good' onclick='showUnitScore()'>Show Score</button>
+        <button class='btn' id='btnUnitCert' onclick='openUnitCert()' disabled>Get Certificate</button>
+      </div>
+      <div id='unitResult' class='result'></div>`;
+    panels.appendChild(up);
+    buildUnitExam(document.getElementById('unitExam'), unitData.unitExam);
+
+    function activatePanel(idx){ [...topTabs.children].forEach(t=>t.classList.remove('active')); const i=typeof idx==='number'?idx:unitData.lessons.length; topTabs.children[i].classList.add('active'); [...panels.children].forEach((p,pi)=>p.classList.toggle('active',pi===i)); }
+    function activateSub(lessonIndex,subIndex){ const section=panels.children[lessonIndex]; const nav=section.querySelector('.subtabs'); [...nav.children].forEach((c,ci)=>c.classList.toggle('active',ci===subIndex)); const all=section.querySelectorAll('.panel'); all.forEach((el,si)=>el.classList.toggle('active',si===subIndex)); }
+
+    // ---------------------- VOCAB ----------------------
+    function buildVocab(root,lsn){ const grid=document.createElement('div'); grid.className='grid'; root.appendChild(grid);
+      lsn.vocab.forEach(v=>{ const card=document.createElement('div'); card.className='card'; card.innerHTML=`<div class='word'><div class='en'>${v.en}</div><div class='ar'>${v.ar}</div></div><div class='example'>Example: ${v.ex}</div>`; const actions=document.createElement('div'); actions.className='actions'; actions.innerHTML=`<button class='btn' onclick='speak("${v.en}")'>🔊 Word (UK)</button><button class='btn' onclick='speak("${v.ex}")'>🔊 Example (UK)</button>`; card.appendChild(actions); grid.appendChild(card); });
+      const drill=document.createElement('div'); drill.className='drill'; drill.innerHTML=`<div class='q'>Spelling Drill — type the English word for the Arabic meaning</div><div id='drillArea'></div>`; root.appendChild(drill); startDrill(lsn.vocab); }
+
+    function startDrill(items){ const area=document.getElementById('drillArea'); let queue=shuffle(items.map((x,i)=>({...x,id:i}))); let score=0; let current=null; next(); function next(){ current=queue.shift(); area.innerHTML=`<div style='margin:8px 0'>Arabic: <strong>${current.ar}</strong></div><input id='guess' placeholder='Type the English word here…' autocomplete='off' /><div class='actions'><button class='btn primary' id='submitBtn'>Submit</button><button class='btn' onclick='speak("${current.en}")'>🔊 Hear word</button></div><div class='feedback' id='fb'></div>`; document.getElementById('submitBtn').onclick=()=>{ const v=document.getElementById('guess').value.trim().toLowerCase(); if(v===current.en.toLowerCase()){ fb(true); confettiBurst(); score++; if(queue.length){ setTimeout(next,600);} else { area.innerHTML=`<div class='feedback' style='color:var(--ok)'>Great job! Score: ${score}/${items.length}</div>`; playGood(); } } else { fb(false); queue.push(current); } }; function fb(ok){ const el=document.getElementById('fb'); if(ok){ el.style.color='var(--ok)'; el.textContent=`Correct! ${current.en}`; playGood(); } else { el.style.color='var(--bad)'; el.innerHTML=`Not yet. Correct answer: <strong>${current.en}</strong>. It will appear again. <button class='btn bad' onclick='speak("${current.en}")'>🔊 Hear again</button>`; playBad(); } } } }
+
+    // ---------------------- GAMES ----------------------
+    function buildGames(root,lsn){ const wrap=document.createElement('div'); wrap.innerHTML=`<h3>Match the cards — drag the English word onto its Arabic meaning</h3>`; const area=document.createElement('div'); area.className='drag-area'; const drops=shuffle(lsn.vocab).slice(0,8); drops.forEach(v=>{ const d=document.createElement('div'); d.className='drop'; d.dataset.target=v.en.toLowerCase(); d.innerHTML=`<strong>${v.ar}</strong>`; d.ondragover=e=>e.preventDefault(); d.ondrop=e=>{ const txt=e.dataTransfer.getData('text'); if(txt===d.dataset.target){ d.classList.add('correct'); playGood(); confettiBurst(); } else { d.classList.add('wrong'); playBad(); } }; area.appendChild(d); }); wrap.appendChild(area); const bank=document.createElement('div'); bank.className='drag-area'; shuffle(drops).forEach(v=>{ const it=document.createElement('div'); it.className='draggable'; it.textContent=v.en; it.draggable=true; it.ondragstart=e=>e.dataTransfer.setData('text',v.en.toLowerCase()); bank.appendChild(it); }); wrap.appendChild(bank); root.appendChild(wrap);
+      const qbox=document.createElement('div'); qbox.className='quiz'; qbox.innerHTML=`<div class='q'>Kahoot‑style — choose the English word for the Arabic meaning</div><div id='qItems'></div><div class='score' id='qScore'></div>`; root.appendChild(qbox); buildKahoot(lsn.vocab); }
+
+    function buildKahoot(vocab){ const list=document.getElementById('qItems'); let score=0; let i=0; const items=shuffle(vocab).slice(0,8); next(); function next(){ const it=items[i]; if(!it){ document.getElementById('qScore').textContent=`Score: ${score}/${items.length}`; return; } list.innerHTML=''; const q=document.createElement('div'); q.className='q'; q.textContent=`Arabic meaning: ${it.ar}`; list.appendChild(q); const choices=document.createElement('div'); choices.className='choices'; const opts=shuffle([it.en,...shuffle(vocab.filter(v=>v.en!==it.en)).slice(0,3).map(v=>v.en)]); opts.forEach(opt=>{ const c=document.createElement('div'); c.className='choice'; c.textContent=opt; c.onclick=()=>{ if(opt===it.en){ c.classList.add('ok'); score++; playGood(); confettiBurst(); setTimeout(()=>{i++; next();},600); } else { c.classList.add('no'); playBad(); [...choices.children].forEach(ch=>{ if(ch.textContent===it.en) ch.classList.add('ok'); }); setTimeout(()=>{i++; next();},900); } }; choices.appendChild(c); }); list.appendChild(choices); document.getElementById('qScore').textContent=`Score: ${score}/${items.length}`; } }
+
+    // ---------------------- READING ----------------------
+    function buildReading(root,lsn){ const box=document.createElement('div'); box.className='card'; box.innerHTML=`<h3>Six short sentences — tap ▶ to hear a slow British voice</h3>`; lsn.reading.forEach(s=>{ const row=document.createElement('div'); row.className='sentence'; const btn=document.createElement('button'); btn.className='btn'; btn.textContent='▶'; btn.onclick=()=>speak(s,0.85); const txt=document.createElement('div'); txt.textContent=s; row.appendChild(btn); row.appendChild(txt); box.appendChild(row); }); root.appendChild(box);
+      const quiz=document.createElement('div'); quiz.className='quiz'; quiz.innerHTML=`<div class='q'>Choose the correct answer</div>`; lsn.mcq.forEach(item=>{ const wrap=document.createElement('div'); wrap.style.marginTop='8px'; const q=document.createElement('div'); q.textContent=item.q; wrap.appendChild(q); const choices=document.createElement('div'); choices.className='choices'; item.choices.forEach((ch,ci)=>{ const c=document.createElement('div'); c.className='choice'; c.textContent=ch; c.onclick=()=>{ if(ci===item.ok){ c.classList.add('ok'); playGood(); confettiBurst(); } else { c.classList.add('no'); playBad(); [...choices.children].forEach((child,idx)=>{ if(idx===item.ok) child.classList.add('ok'); }); } [...choices.children].forEach(btn=>btn.style.pointerEvents='none'); }; choices.appendChild(c); }); wrap.appendChild(choices); quiz.appendChild(wrap); }); root.appendChild(quiz); }
+
+    // ---------------------- LESSON EXAM ----------------------
+    function buildLessonExam(root,lsn,lessonIndex){ const title=document.createElement('div'); title.innerHTML=`<h3>Interactive Lesson Exam</h3>`; root.appendChild(title); const nameWrap=document.createElement('div'); nameWrap.className='actions'; nameWrap.innerHTML=`<input class='namebox' id='studentNameL${lessonIndex}' placeholder='Type student name for the certificate… (optional)' oninput='saveName(this.value)'/>`; root.appendChild(nameWrap); const progress=document.createElement('div'); progress.className='progress'; progress.innerHTML=`<div class='bar'></div>`; root.appendChild(progress); const bar=progress.querySelector('.bar'); const items=shuffle([...lsn.mcq]).slice(0,Math.min(10,lsn.mcq.length)); let done=0, score=0; items.forEach(item=>{ addExamItem(root,item,null,true, (correct)=>{ done++; if(correct) score++; bar.style.width=`${Math.round(done/items.length*100)}%`; }); }); const controls=document.createElement('div'); controls.className='actions'; const idBtn=`btnCertL${lessonIndex}`; controls.innerHTML=`<button class='btn primary' onclick='location.reload()'>Reset</button> <button class='btn good' id='showLessonScore${lessonIndex}'>Show Score</button> <button class='btn' id='${idBtn}' disabled>Get Certificate</button>`; root.appendChild(controls); const result=document.createElement('div'); result.className='result'; root.appendChild(result); document.getElementById(`showLessonScore${lessonIndex}`).onclick=()=>{ const pct=Math.round((score/items.length)*100); result.style.color=pct>=60?'var(--ok)':'var(--bad)'; result.textContent=`Your Lesson Score: ${score}/${items.length} (${pct}%)`; document.getElementById(idBtn).disabled=false; document.getElementById(idBtn).onclick=()=>{ const name = getSavedName() || document.getElementById(`studentNameL${lessonIndex}`).value.trim(); showCertificate(name || 'Our Proud Student', `${lsn.name} Exam`, `${score}/${items.length} (${pct}%)`, pct); }; } }
+
+    // ---------------------- GRAMMAR (Lesson 3) ----------------------
+    function buildGrammar(root,g){ const box=document.createElement('div'); box.className='grammar'; box.innerHTML=`<h3>Grammar — Past Simple vs Past Continuous</h3><div>${g.summary}</div><div style='margin-top:8px'>${g.explain}</div>`; root.appendChild(box); const list=document.createElement('div'); list.className='mcq'; root.appendChild(list); g.items.forEach(item=> addExamItem(list,item)); }
+
+    // ---------------------- UNIT EXAM (with Show Score + Certificate) ----------------------
+    let unitExamState=[]; let lastUnitPct=null; function buildUnitExam(root,items){ unitExamState=items.map(()=>({done:false,correct:false})); root.innerHTML=''; let done=0; const bar=document.getElementById('unitBar'); bar.style.width='0%'; items.forEach((item,i)=>{ addExamItem(root,item,i,true,(correct)=>{ done++; if(correct) unitExamState[i].correct=true; unitExamState[i].done=true; bar.style.width=`${Math.round(done/items.length*100)}%`; }); }); const saved = getSavedName(); if(saved) document.getElementById('studentNameUnit').value=saved; }
+    function resetUnitExam(){ buildUnitExam(document.getElementById('unitExam'), unitData.unitExam); document.getElementById('unitResult').textContent=''; document.getElementById('btnUnitCert').disabled=true; }
+    function showUnitScore(){ const total=unitExamState.length; const correct=unitExamState.filter(x=>x.correct).length; const pct=Math.round((correct/total)*100); lastUnitPct=pct; const box=document.getElementById('unitResult'); box.style.color=pct>=60?'var(--ok)':'var(--bad)'; box.textContent=`Unit Score: ${correct}/${total} (${pct}%)`; document.getElementById('btnUnitCert').disabled=false; }
+    function openUnitCert(){ const nm = getSavedName() || document.getElementById('studentNameUnit').value.trim() || 'Our Proud Student'; const total=unitExamState.length; const correct=unitExamState.filter(x=>x.correct).length; const pct=Math.round((correct/total)*100); showCertificate(nm, 'Unit 1 — Egypt's Heritage (Vocabulary & Grammar)', `${correct}/${total} (${pct}%)`, pct); }
+
+    // ---------------------- CERTIFICATE ----------------------
+    function toggleCert(show){ document.getElementById('certOverlay').classList.toggle('show', !!show); }
+    function showCertificate(studentName, examTitle, scoreText, pct){ document.getElementById('certName').textContent = studentName; document.getElementById('certExam').textContent = examTitle; document.getElementById('certScore').textContent = scoreText; document.getElementById('certDate').textContent = new Date().toLocaleDateString(); const msg = pct>=90? 'Outstanding performance! Keep shining.' : pct>=75? 'Great work and strong progress!' : pct>=60? 'Good job—keep practicing!' : 'You can do it—try again and you will improve!'; document.getElementById('certMsg').textContent = msg; document.getElementById('certStamp').textContent = pct>=75? 'EXCELLENT' : pct>=60? 'GOOD' : 'KEEP GOING'; toggleCert(true); confettiBurst(); }
+    function saveName(v){ try{ localStorage.setItem('studentName', v);}catch(e){} }
+    function getSavedName(){ try{ return localStorage.getItem('studentName')||'';}catch(e){ return ''; } }
+
+    // ---------------------- CORE EXAM ITEM ----------------------
+    function addExamItem(root,item,index=null,showCorrectOnWrong=false,onAnswered=null){ const wrap=document.createElement('div'); wrap.className='exam-item'; const q=document.createElement('div'); q.className='q'; q.textContent=item.q; wrap.appendChild(q); const choices=document.createElement('div'); choices.className='choices'; item.choices.forEach((ch,ci)=>{ const c=document.createElement('div'); c.className='choice'; c.textContent=ch; c.onclick=()=>{ const correct=(ci===item.ok); if(correct){ c.classList.add('ok'); playGood(); confettiBurst(); } else { c.classList.add('no'); playBad(); if(showCorrectOnWrong){ [...choices.children].forEach((child,idx)=>{ if(idx===item.ok) child.classList.add('ok'); }); } } [...choices.children].forEach(btn=>btn.style.pointerEvents='none'); if(onAnswered) onAnswered(correct); }; choices.appendChild(c); }); wrap.appendChild(choices); root.appendChild(wrap); }
+
+    // ---------------------- UTILITIES ----------------------
+    function shuffle(arr){ return arr.map(x=>({v:x,r:Math.random()})).sort((a,b)=>a.r-b.r).map(x=>x.v); }
+    function confettiBurst(){ try{ const canvas=document.getElementById('confetti'); const ctx=canvas.getContext('2d'); canvas.width=innerWidth; canvas.height=innerHeight; const pieces=Array.from({length:36},(_,i)=>({x:Math.random()*canvas.width,y:-10,c:['#5cc9f5','#77ed91','#f7b267','#c7a0f9'][i%4],s:2+Math.random()*4,vy:2+Math.random()*3})); let t=0; const anim=()=>{ ctx.clearRect(0,0,canvas.width,canvas.height); pieces.forEach(p=>{ p.y+=p.vy; ctx.fillStyle=p.c; ctx.fillRect(p.x,p.y,p.s,p.s); }); if(t++<40) requestAnimationFrame(anim); else ctx.clearRect(0,0,canvas.width,canvas.height); }; anim(); }catch(e){} }
+    let audioCtx=null; function ensureAudio(){ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }
+    function beep(freq,time){ ensureAudio(); const o=audioCtx.createOscillator(); const g=audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination); o.frequency.value=freq; o.type='sine'; g.gain.setValueAtTime(0.001,audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.2,audioCtx.currentTime+0.02); o.start(); setTimeout(()=>{ g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+time-0.02); o.stop(audioCtx.currentTime+time); },0); }
+    function playGood(){ beep(880,0.25); setTimeout(()=>beep(1320,0.25),120); }
+    function playBad(){ beep(220,0.35); }
+    function chooseUKVoice(){ const list=speechSynthesis.getVoices(); const preferred=['Google UK English Female','Microsoft Sonia - English (United Kingdom)','Microsoft Hazel - English (Great Britain)','Microsoft Susan - English (United Kingdom)']; let v=list.find(voice=>preferred.includes(voice.name)); if(!v) v=list.find(voice=>/en-GB/i.test(voice.lang)); return v||list[0]; }
+    let ukVoice=null; speechSynthesis.onvoiceschanged=()=>{ ukVoice=chooseUKVoice(); };
+    function speak(text,rate=0.9){ try{ if(!ukVoice) ukVoice=chooseUKVoice(); const u=new SpeechSynthesisUtterance(text); u.voice=ukVoice; u.rate=rate; u.pitch=1.0; speechSynthesis.speak(u);}catch(e){ console.log('speech error',e); } }
+  </script>
+</body>
+</html>
